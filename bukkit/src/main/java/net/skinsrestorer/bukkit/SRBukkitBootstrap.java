@@ -19,16 +19,12 @@ package net.skinsrestorer.bukkit;
 
 import lombok.Getter;
 import net.skinsrestorer.bukkit.logger.BukkitConsoleImpl;
-import net.skinsrestorer.bukkit.update.UpdateDownloaderGithub;
-import net.skinsrestorer.bukkit.utils.PluginJarProvider;
 import net.skinsrestorer.shared.log.JavaLoggerImpl;
 import net.skinsrestorer.shared.plugin.SRBootstrapper;
 import net.skinsrestorer.shared.plugin.SRServerPlugin;
-import net.skinsrestorer.shared.update.DownloaderClassProvider;
 import org.bukkit.Server;
 import org.bukkit.plugin.java.JavaPlugin;
 
-import java.nio.file.Path;
 import java.util.List;
 
 @Getter
@@ -39,14 +35,11 @@ public class SRBukkitBootstrap extends JavaPlugin {
     @Override
     public void onEnable() {
         Server server = getServer();
-        Path pluginFile = getFile().toPath();
         SRBootstrapper.startPlugin(
                 runnable -> this.shutdownHook = runnable,
                 List.of(
                     new SRBootstrapper.PlatformClass<>(JavaPlugin.class, this),
-                    new SRBootstrapper.PlatformClass<>(Server.class, server),
-                    new SRBootstrapper.PlatformClass<>(PluginJarProvider.class, () -> pluginFile),
-                        new SRBootstrapper.PlatformClass<>(DownloaderClassProvider.class, () -> UpdateDownloaderGithub.class)
+                    new SRBootstrapper.PlatformClass<>(Server.class, server)
                 ),
                 new JavaLoggerImpl(new BukkitConsoleImpl(server.getConsoleSender()), server.getLogger()),
                 true,
